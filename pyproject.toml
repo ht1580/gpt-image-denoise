@@ -1,0 +1,25 @@
+[project]
+name = "gpt-image-denoise"
+version = "0.1.0"
+description = "Clean grain, specks, halos and scale-like patterns from GPT Image output"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pillow>=10.0"]
+
+[project.optional-dependencies]
+latent = ["torch>=2.4", "diffusers>=0.39", "accelerate>=0.30"]
+bench = ["scikit-image>=0.22"]
+dev = ["pytest>=8", "scikit-image>=0.22"]
+
+[project.scripts]
+gpt-denoise = "gpt_denoise.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["gpt_denoise*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
